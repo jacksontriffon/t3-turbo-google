@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/package.json\")",
+      "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/pnpm-workspace.yaml\")",
+      "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/turbo.json\")"
+    ]
+  }
+}
