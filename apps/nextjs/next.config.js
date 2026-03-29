@@ -1,4 +1,7 @@
 import { createJiti } from "jiti";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const jiti = createJiti(import.meta.url);
 
@@ -20,4 +23,4 @@ const config = {
   typescript: { ignoreBuildErrors: true },
 };
 
-export default config;
+export default withNextIntl(config);

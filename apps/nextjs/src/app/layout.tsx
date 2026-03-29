@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 
 import { cn } from "@acme/ui";
 import { ThemeProvider, ThemeToggle } from "@acme/ui/theme";
 import { Toaster } from "@acme/ui/toast";
 
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+
+import { LoginPopup } from "~/components/auth/login-popup";
+import { SiteHeader } from "~/components/site-header";
 import { env } from "~/env";
 import { TRPCReactProvider } from "~/trpc/react";
 
@@ -47,9 +53,14 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-export default function RootLayout(props: { children: React.ReactNode }) {
+export default async function RootLayout(props: {
+  children: React.ReactNode;
+}) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body
         className={cn(
           "bg-background text-foreground min-h-screen font-sans antialiased",
@@ -58,7 +69,15 @@ export default function RootLayout(props: { children: React.ReactNode }) {
         )}
       >
         <ThemeProvider>
-          <TRPCReactProvider>{props.children}</TRPCReactProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <TRPCReactProvider>
+              <Suspense fallback={<div className="border-border h-14 border-b" />}>
+                <SiteHeader />
+              </Suspense>
+              <LoginPopup />
+              {props.children}
+            </TRPCReactProvider>
+          </NextIntlClientProvider>
           <div className="absolute right-4 bottom-4">
             <ThemeToggle />
           </div>

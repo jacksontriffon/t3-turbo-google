@@ -14,6 +14,7 @@ import SuperJSON from "superjson";
 import type { AppRouter } from "@acme/api";
 
 import { env } from "~/env";
+import { createAuthAwareFetch } from "./auth-required-fetch";
 import { createQueryClient } from "./query-client";
 
 let clientQueryClientSingleton: QueryClient | undefined = undefined;
@@ -43,6 +44,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
         httpBatchStreamLink({
           transformer: SuperJSON,
           url: getBaseUrl() + "/api/trpc",
+          fetch: createAuthAwareFetch(),
           headers() {
             const headers = new Headers();
             headers.set("x-trpc-source", "nextjs-react");

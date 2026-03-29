@@ -6,6 +6,10 @@ import { oAuthProxy } from "better-auth/plugins";
 
 import { db } from "@acme/db/client";
 
+function trimTrailingSlash(url: string): string {
+  return url.replace(/\/$/, "");
+}
+
 export function initAuth<
   TExtraPlugins extends BetterAuthPlugin[] = [],
 >(options: {
@@ -13,28 +17,32 @@ export function initAuth<
   productionUrl: string;
   secret: string | undefined;
 
-  discordClientId: string;
-  discordClientSecret: string;
+  googleClientId: string;
+  googleClientSecret: string;
   extraPlugins?: TExtraPlugins;
 }) {
+  const base = trimTrailingSlash(options.baseUrl);
+  const production = trimTrailingSlash(options.productionUrl);
+
   const config = {
     database: drizzleAdapter(db, {
       provider: "pg",
     }),
-    baseURL: options.baseUrl,
+    baseURL: base,
     secret: options.secret,
     plugins: [
       oAuthProxy({
-        productionURL: options.productionUrl,
+        currentURL: base,
+        productionURL: production,
       }),
       expo(),
       ...(options.extraPlugins ?? []),
     ],
     socialProviders: {
-      discord: {
-        clientId: options.discordClientId,
-        clientSecret: options.discordClientSecret,
-        redirectURI: `${options.productionUrl}/api/auth/callback/discord`,
+      google: {
+        clientId: options.googleClientId,
+        clientSecret: options.googleClientSecret,
+        redirectURI: `${base}/api/auth/callback/google`,
       },
     },
     trustedOrigins: ["expo://"],

@@ -3,7 +3,26 @@
     "allow": [
       "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/package.json\")",
       "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/pnpm-workspace.yaml\")",
-      "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/turbo.json\")"
+      "Bash(cat \"/mnt/c/WebDev \\(local\\)/locket/turbo.json\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/tooling\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/nextjs/src\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/nextjs\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/api/src\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/api\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/db/src\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/db\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/auth/src\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/auth/script\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/nextjs/src/app\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/expo/src\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/expo\")",
+      "Bash(cat:*)",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/expo/src/app\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/nextjs/src/trpc\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/apps/nextjs/src/auth\")",
+      "Bash(ls \"/mnt/c/WebDev \\(local\\)/locket/packages/api/src/router\")"
     ]
   }
 }

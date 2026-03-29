@@ -1,0 +1,12 @@
+{
+  "auth": {
+    "login": {
+      "continueWithGoogle": "Continue with Google"
+    },
+    "unauthorized": {
+      "title": "Sign in required",
+      "description": "Your session may have expired. Sign in with Google to continue.",
+      "cancel": "Cancel"
+    }
+  }
+}
